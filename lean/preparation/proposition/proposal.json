@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The state $\\rho$ is positive semidefinite with trace one on $\\mathbb C^2\\otimes\\mathbb C^2$.",
+      "id": "density-matrix",
+      "lean_fragment": "(∀ ρ, ρ.PosSemidef → trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each local observable $M$ is a Hermitian $2\\times2$ matrix for which $I+M$ and $I-M$ are positive semidefinite. Equivalently, $(I+M)/2$ and $(I-M)/2$ are the two effects of a binary POVM. This includes projective measurements, and the two settings on each side may be chosen independently and may coincide.",
+      "id": "binary-local-observables",
+      "lean_fragment": "def rayLpoIsDichotomic (A : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n  (1 + A).PosSemidef ∧ (1 - A).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the two settings on each side may be chosen independently and may coincide.",
+      "id": "independent-settings",
+      "lean_fragment": "(∀ ρ, ρ.PosSemidef → trace ρ = 1 → ∀ A B : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ,\n      (∀ x, rayLpoIsDichotomic (A x)) → (∀ y, rayLpoIsDichotomic (B y)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x,y\\in\\{0,1\\}$ write\n$$\na_x=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes I)\\bigr),\\qquad\nb_y=\\operatorname{tr}\\bigl(\\rho(I\\otimes B_y)\\bigr),\\qquad\nC_{xy}=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes B_y)\\bigr).\n$$",
+      "id": "means-and-correlation",
+      "lean_fragment": "noncomputable def rayLpoMeanA (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    (A : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (trace (ρ * (A ⊗ₖ 1))).re\n\nnoncomputable def rayLpoMeanB (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    (B : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (trace (ρ * (1 ⊗ₖ B))).re\n\nnoncomputable def rayLpoCorrel (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    (A B : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (trace (ρ * (A ⊗ₖ B))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symmetric local perception CHSH value uses the correlators $a_x b_y C_{xy}$.",
+      "id": "termwise-chsh-score",
+      "lean_fragment": "noncomputable def rayLpoChshCoeff : Fin 2 → Fin 2 → ℝ := ![![1, 1], ![1, -1]]\n\n/-- The termwise symmetric local perception functional of Ray's equations (21) and (35). -/\nnoncomputable def rayLpoCHSH (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    (A B : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  ∑ x, ∑ y, rayLpoChshCoeff x y * rayLpoMeanA ρ (A x) * rayLpoMeanB ρ (B y) *\n    rayLpoCorrel ρ (A x) (B y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is\n$$\na_0 b_0 C_{00}+a_0 b_1 C_{01}+a_1 b_0 C_{10}-a_1 b_1 C_{11}\\le 2\n$$\nfor every admissible state and choice of observables",
+      "id": "universal-upper-bound",
+      "lean_fragment": "  (∀ ρ, ρ.PosSemidef → trace ρ = 1 → ∀ A B : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ,\n      (∀ x, rayLpoIsDichotomic (A x)) → (∀ y, rayLpoIsDichotomic (B y)) →\n      rayLpoCHSH ρ A B ≤ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with equality for at least one joint choice of state and observables?",
+      "id": "global-attainment",
+      "lean_fragment": "  (∃ ρ A B, ρ.PosSemidef ∧ trace ρ = 1 ∧\n      (∀ x, rayLpoIsDichotomic (A x)) ∧ (∀ y, rayLpoIsDichotomic (B y)) ∧\n      rayLpoCHSH ρ A B = 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae1c1fd5734325e5cff9970b4da35fce03dabb8e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the two-qubit density and binary observable conditions, the weighted correlator score, its universal upper bound, and attainment by one joint choice. A proof candidate cites the complete fixed TrureTuring theorem.",
+      "credit": "Rohit Kishan Ray proposed the unrestricted bound in arXiv:2511.00314v1, proved the orthogonal-settings bound in Theorem 4 and Eq. (31), and recorded a pure product-state example attaining two in Eq. (37). The fixed TrureTuring result proves the unrestricted bound and attainment.",
+      "motivation": "Ray’s conjecture asks whether the termwise symmetric local perception CHSH value remains bounded by two when both parties can choose their two binary measurement settings freely.",
+      "statement": "Let $\\rho$ be a two-qubit density matrix, and let $A_0,A_1$ and $B_0,B_1$ be Alice’s and Bob’s respective observables for measurements with outcomes $\\pm1$. For $x,y\\in\\{0,1\\}$ write\n$$\na_x=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes I)\\bigr),\\qquad\nb_y=\\operatorname{tr}\\bigl(\\rho(I\\otimes B_y)\\bigr),\\qquad\nC_{xy}=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes B_y)\\bigr).\n$$\nThe symmetric local perception CHSH value uses the correlators $a_x b_y C_{xy}$. Is\n$$\na_0 b_0 C_{00}+a_0 b_1 C_{01}+a_1 b_0 C_{10}-a_1 b_1 C_{11}\\le 2\n$$\nfor every admissible state and choice of observables, with equality for at least one joint choice of state and observables?",
+      "title": "Ray’s sharp CHSH bound conjecture for the symmetric local perception witness"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确给出双量子比特态、二值可观测量、逐项加权的关联量、全称上界和一组全局取等条件。候选解答引用固定提交中的完整 TrureTuring 定理。",
+      "credit": "Rohit Kishan Ray 在 arXiv:2511.00314v1 提出一般上界猜想，在定理 4 和式 (31) 证明正交设置下的上界，并在式 (37) 记载纯乘积态的取等例子。固定的 TrureTuring 定理证明无正交限制的上界和取等。",
+      "motivation": "Ray 的猜想询问双方各自自由选取两组二值测量设置时，逐项计算的对称局域感知 CHSH 值是否仍以二为全局上界。",
+      "statement": "设 $\\rho$ 为双量子比特密度矩阵。Alice 的局域可观测量为 $A_0,A_1$，Bob 的为 $B_0,B_1$，测量结果均为 $\\pm1$。对 $x,y\\in\\{0,1\\}$，记\n$$\na_x=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes I)\\bigr),\\qquad\nb_y=\\operatorname{tr}\\bigl(\\rho(I\\otimes B_y)\\bigr),\\qquad\nC_{xy}=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes B_y)\\bigr).\n$$\n对称局域感知的 CHSH 值采用逐项修正的关联量 $a_x b_y C_{xy}$。是否对每个允许的态与可观测量选择都有\n$$\na_0 b_0 C_{00}+a_0 b_1 C_{01}+a_1 b_0 C_{10}-a_1 b_1 C_{11}\\le 2,\n$$\n且至少存在一组态与可观测量使等号成立？",
+      "title": "Ray 关于对称局域感知见证量的 CHSH 最优上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041953-1A53-ray-symmetric-local-perception-chsh-bound",
+  "review_scope": {
+    "boundary_cases": "All positive semidefinite trace-one states, including pure rank-one states, are in scope. The effect inequalities admit singular effects and projective endpoints. Identical local settings are allowed.",
+    "correspondence": {
+      "conclusion": "The signed sum of four termwise correlators is at most two for every admissible state and setting pair on each side. At least one joint admissible choice of state and settings has value two.",
+      "correspondence": "The target encodes the two qubits by a product of finite two-element index types, expresses the effects by positive semidefiniteness of I plus or minus each observable, and defines the real score using three trace factors and the CHSH coefficient matrix.",
+      "definitions": "Use the marginal means of Eq. (10), the joint trace of Eq. (11), the signs of Eq. (19), and the termwise correlate of Eq. (35) and the second line of Eq. (21). The partial-trace identity gives the displayed tensor trace formulas.",
+      "hypotheses": "The state is a positive semidefinite trace-one complex matrix on two qubits. Each party has two independent binary measurement settings whose Hermitian observable has positive semidefinite effects (I plus M)/2 and (I minus M)/2.",
+      "reviewer": "site-review-PJALPrHz0Y3QG-SyhpflAJP-wxf_rRDScZbL_dQDC-w",
+      "scope": "The target follows the termwise form independently restated in Eq. (35). The whole-operator product printed on the first line of Eq. (21) produces cross-setting terms and represents a different functional. The two settings on each side can coincide, as the global attainment example permits.",
+      "source_statement": "In arXiv:2511.00314v1, §III p. 4 immediately after Eq. (31) conjectures that the optimized symmetric CHSH value has upper bound two over unrestricted settings. Section V p. 8 restates the conjecture and Eq. (37) on p. 5 gives a pure product-state attainment example."
+    },
+    "dependencies": "The target imports Mathlib for finite complex matrices, trace, positive semidefiniteness, Kronecker products and finite sums. The supporting resolution is cited by the separate proof candidate.",
+    "domains": "State matrices have rows and columns indexed by Fin 2 × Fin 2 over the complex numbers. Each local observable has rows and columns indexed by Fin 2, and each party’s setting family is indexed by Fin 2.",
+    "nonvacuity": "The product state |00⟩⟨00| with Pauli Z at both settings on each side satisfies the hypotheses. Each mean and correlation is one, so the signed score is two.",
+    "preparer": "site-publication-ae1c1fd5734325e5cff9970b4da35fce03dabb8e",
+    "reviewer": "site-review-PJALPrHz0Y3QG-SyhpflAJP-wxf_rRDScZbL_dQDC-w",
+    "source_sha256": "029336d2e86cf2ead0857e289fc2a4fb85db909f01f99519b54f5ee5ae893541",
+    "target_digest": "b15e204cc4cd8944e5b709e573931d8cb94e31be899db4cbcf190e20b85200d3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rohit Kishan Ray"
+    ],
+    "locator": "arXiv:2511.00314v1, §III, p. 4, paragraph immediately after Eq. (31). The conjecture drops the orthogonality restriction of Theorem 4.",
+    "path": "README.md",
+    "prior_credit": "Ray proposed the unrestricted bound on p. 4, proved the orthogonal-settings bound in Theorem 4 and Eq. (31), and recorded attainment for a pure product state in Eq. (37). The fixed TrureTuring declaration proves the universal termwise upper bound and its attainment.",
+    "revision": "ae1c1fd5734325e5cff9970b4da35fce03dabb8e",
+    "sha256": "029336d2e86cf2ead0857e289fc2a4fb85db909f01f99519b54f5ee5ae893541"
+  },
+  "source_digest": "029336d2e86cf2ead0857e289fc2a4fb85db909f01f99519b54f5ee5ae893541",
+  "sources": {
+    "README.md": {
+      "sha256": "029336d2e86cf2ead0857e289fc2a4fb85db909f01f99519b54f5ee5ae893541"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators Kronecker ComplexOrder\n\n/-- The two effects of a measurement with outcomes +1 and −1 are positive semidefinite. -/\ndef rayLpoIsDichotomic (A : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n  (1 + A).PosSemidef ∧ (1 - A).PosSemidef\n\nnoncomputable def rayLpoMeanA (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    (A : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (trace (ρ * (A ⊗ₖ 1))).re\n\nnoncomputable def rayLpoMeanB (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    (B : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (trace (ρ * (1 ⊗ₖ B))).re\n\nnoncomputable def rayLpoCorrel (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    (A B : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  (trace (ρ * (A ⊗ₖ B))).re\n\nnoncomputable def rayLpoChshCoeff : Fin 2 → Fin 2 → ℝ := ![![1, 1], ![1, -1]]\n\n/-- The termwise symmetric local perception functional of Ray's equations (21) and (35). -/\nnoncomputable def rayLpoCHSH (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n    (A B : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n  ∑ x, ∑ y, rayLpoChshCoeff x y * rayLpoMeanA ρ (A x) * rayLpoMeanB ρ (B y) *\n    rayLpoCorrel ρ (A x) (B y)\n\n/-- The universal upper bound and its attainment for at least one admissible state and choice of settings. -/\ndef wishpool_target_prop : Prop :=\n  (∀ ρ, ρ.PosSemidef → trace ρ = 1 → ∀ A B : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ,\n      (∀ x, rayLpoIsDichotomic (A x)) → (∀ y, rayLpoIsDichotomic (B y)) →\n      rayLpoCHSH ρ A B ≤ 2) ∧\n  (∃ ρ A B, ρ.PosSemidef ∧ trace ρ = 1 ∧\n      (∀ x, rayLpoIsDichotomic (A x)) ∧ (∀ y, rayLpoIsDichotomic (B y)) ∧\n      rayLpoCHSH ρ A B = 2)\n",
+    "state": "preparing",
+    "target_digest": "b15e204cc4cd8944e5b709e573931d8cb94e31be899db4cbcf190e20b85200d3"
+  },
+  "target_id": "proposition"
+}

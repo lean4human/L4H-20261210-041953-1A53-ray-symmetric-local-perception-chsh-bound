@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive semidefinite predicate admits singular densities, including pure states, as well as all full-rank states of trace one.",
+      "clause": "density-matrix",
+      "conclusion": "The state domain governs both the universal bound and the witness required to realize equality.",
+      "definitions": "The state matrix type in the trace score has Fin 2 × Fin 2 indices over the complex numbers, corresponding to the tensor product of the two qubits.",
+      "dependencies": "Mathlib complex matrices and positive semidefiniteness supply the state predicate and Matrix.trace supplies normalization.",
+      "hypotheses": "Positive semidefiniteness includes Hermiticity. Trace one is imposed as an equality in the complex numbers, and is repeated in the existence conjunct.",
+      "nonvacuity": "The rank-one projector onto the computational basis vector |00⟩ is an admissible density of complex trace one.",
+      "quantifiers": "The first conjunct quantifies over every state matrix and the second includes an existential state under the same two density conditions.",
+      "scope_and_credit": "Ray’s bipartite setup in §II and the two-qubit setting around Eq. (23) of §III determine the dimension and density-matrix interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Semidefinite effects may have zero eigenvalues. Projective binary measurements and coincident local settings are allowed.",
+      "clause": "binary-local-observables",
+      "conclusion": "The upper bound and attainment jointly use this same admissibility predicate for the four local settings.",
+      "definitions": "For a two-by-two complex matrix M, the effect matrices (I plus M)/2 and (I minus M)/2 sum to the identity. Positivity is equivalent after multiplication by two.",
+      "dependencies": "Mathlib Matrix.PosSemidef represents the effect inequalities, and the matrix one is the two-by-two identity.",
+      "hypotheses": "Positivity of I plus M implies Hermiticity of M by subtracting the Hermitian identity. Together the two inequalities encode all binary POVMs with outcome labels plus and minus one.",
+      "nonvacuity": "Pauli Z gives two rank-one projectors as effects, so it meets the predicate even at the spectral endpoints.",
+      "quantifiers": "Each of the two Alice matrices and each of the two Bob matrices separately satisfies the binary observable predicate in both conjuncts.",
+      "scope_and_credit": "The opening of Ray’s §III explicitly includes POVMs and projective measurements. The effect-pair condition spells out its binary-outcome POVM convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The functions may be constant and their two values need not be orthogonal, distinct, or noncommuting.",
+      "clause": "independent-settings",
+      "conclusion": "The asserted inequality applies to every admissible set of four indexed choices, including repeated settings.",
+      "definitions": "The two indices are elements of Fin 2 on each side, and a function assigns a local matrix to each of its two elements.",
+      "dependencies": "Function types and finite indices encode the choices. No library predicate on the geometry of settings is used in their domain.",
+      "hypotheses": "Beyond the state conditions, the quantifier premises require the local binary predicate for each index on each side.",
+      "nonvacuity": "Taking all settings equal to Pauli Z gives an admissible choice, consistently with the equality witness.",
+      "quantifiers": "Two independent functions A and B are universally quantified, with an admissibility condition for each individual setting. The witness quantifies over a joint choice.",
+      "scope_and_credit": "Ray’s conjecture immediately after Eq. (31) permits all measurement settings. Theorem 4 establishes the bound under a narrower orthogonality hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero means are permitted and produce zero for the corresponding weighted terms. The trace definitions also include singular densities and effects.",
+      "clause": "means-and-correlation",
+      "conclusion": "Lean takes the real part of each trace, which equals the real-valued mean or correlation in the manuscript on admissible input.",
+      "definitions": "The partial-trace identity turns the local means into traces of ρ times A tensor I or I tensor B. The correlation is the trace of ρ times A tensor B.",
+      "dependencies": "The definitions use Mathlib matrix multiplication, Kronecker products, trace and Complex.re with the same tensor factor order.",
+      "hypotheses": "The density and local observables are Hermitian. Trace cyclicity shows that the trace of the product of two Hermitian matrices is real.",
+      "nonvacuity": "For the computational product state and Pauli Z settings, the two local traces and every joint trace are one.",
+      "quantifiers": "For each setting pair, Alice’s mean uses her index alone, Bob’s mean uses his index alone, and the joint trace depends on both.",
+      "scope_and_credit": "Ray’s Eqs. (10)–(11) give the means and correlation, and the text below Eq. (21) supplies the trace identity for the marginal form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero mean annihilates all terms using its setting, and coincident settings still enter as separate indices with their stated coefficients.",
+      "clause": "termwise-chsh-score",
+      "conclusion": "The coefficient table has three entries equal to one and has negative one at setting pair (1, 1), giving the displayed four-term expression.",
+      "definitions": "The summand is the real CHSH sign times the product of the Alice mean, Bob mean and joint trace at the very same pair of settings.",
+      "dependencies": "The score uses the three local trace definitions, the explicit two-by-two coefficient table and finite sums over Fin 2.",
+      "hypotheses": "The score definition accepts arbitrary matrices. The target applies its claimed upper bound and attainment to matrices satisfying the density and effect conditions.",
+      "nonvacuity": "When each of the three trace factors is one at every pair, the finite signed sum is one plus one plus one minus one.",
+      "quantifiers": "The score sums once over two Alice settings and once over two Bob settings for each fixed input state and choice of local observable functions.",
+      "scope_and_credit": "The termwise score is supported by Eq. (21) second line and Eq. (35), with signs from Eq. (19). The first line of Eq. (21) uses the whole-operator product, which introduces cross-setting terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict inequality includes equality. The universal statement covers both the orthogonal special case and settings with identical observables.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The target asserts a one-sided upper bound of two on the score, exactly the direction of the conjecture in §III and §V.",
+      "definitions": "Ray’s optimized witness uses the supremum over settings of the termwise CHSH score. A common upper bound for those scores is exactly an upper bound for the supremum.",
+      "dependencies": "Lean compares the real score with the real numeral two after using the matrix predicates to delimit the admissible inputs.",
+      "hypotheses": "The state is positive semidefinite and trace one. Both settings on each side satisfy the binary predicate, with unrestricted relative orientations.",
+      "nonvacuity": "The product-state Pauli Z instance reaches the claimed bound, showing that the admissible set contains an instance on the boundary.",
+      "quantifiers": "The first conjunct is universal over the state, both local observable functions, and the binary predicate on all four indexed settings.",
+      "scope_and_credit": "Ray asks for the unrestricted upper bound on p. 4 after Eq. (31) and repeats it on p. 8. His Theorem 4 proves the orthogonal case, and the fixed TrureTuring theorem supplies the unrestricted result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness may be a rank-one density and may use the same projective observable at both settings on each side.",
+      "clause": "global-attainment",
+      "conclusion": "The equation gives global attainment on one joint choice, which with the first conjunct makes two the sharp universal upper bound.",
+      "definitions": "Attainment is a real-valued equality to two for the same score and matrix domains as those used in the first conjunct.",
+      "dependencies": "The second conjunct uses the same positive semidefiniteness, trace, binary observable and score definitions as the first.",
+      "hypotheses": "The existential state must be positive semidefinite of trace one, and both indexed families must satisfy positivity of the two effects at every setting.",
+      "nonvacuity": "The existing fixed result uses |00⟩⟨00| and Pauli Z at all four settings, consistent with the pure product-state value in Eq. (37).",
+      "quantifiers": "The second conjunct binds one state and two setting functions existentially in the same tuple and certifies admissibility for every index in that tuple.",
+      "scope_and_credit": "Ray records the product-state value on p. 5 in Eq. (37). The frozen proposition formalizes existence of a maximizing example over the joint domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a759a485534f985b4b784a9eb38c1bdfbf9df26144e9a0e0c7a2b26107d1e808",
+  "repository": "lean4human/L4H-20261210-041953-1A53-ray-symmetric-local-perception-chsh-bound",
+  "reviewer_operation": "site-review-PJALPrHz0Y3QG-SyhpflAJP-wxf_rRDScZbL_dQDC-w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the density domain, local binary effects, independent settings, the real trace formulas, the signed termwise score, its universal upper bound, and a joint attaining choice. This is the CHSH conjecture after Eq. (31) of Ray’s arXiv v1, using the second line of Eq. (21) and its explicit restatement in Eq. (35), with sharpness recorded in Eq. (37). The first line of Eq. (21) contracts whole operators and the audited claim uses the termwise quantity. The other Bell functionals and multipartite extensions belong to separate questions.",
+  "source_digest": "029336d2e86cf2ead0857e289fc2a4fb85db909f01f99519b54f5ee5ae893541",
+  "target_id": "proposition"
+}
