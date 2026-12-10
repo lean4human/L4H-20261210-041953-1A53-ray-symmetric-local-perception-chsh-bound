@@ -24,6 +24,30 @@
           "value": "该猜想确定了在测量设置可自由选取时，以双侧局域感知关联量计算的 CHSH 值的全局最优上界。"
         }
       },
+      "review": {
+        "boundary_cases": "All positive semidefinite trace-one states, including pure rank-one states, are in scope. The effect inequalities admit singular effects and projective endpoints. Identical local settings are allowed.",
+        "correspondence": {
+          "conclusion": "The signed sum of four termwise correlators is at most two for every admissible state and setting pair on each side. At least one joint admissible choice of state and settings has value two.",
+          "correspondence": "The target encodes the two qubits by a product of finite two-element index types, expresses the effects by positive semidefiniteness of I plus or minus each observable, and defines the real score using three trace factors and the CHSH coefficient matrix.",
+          "definitions": "Use the marginal means of Eq. (10), the joint trace of Eq. (11), the signs of Eq. (19), and the termwise correlate of Eq. (35) and the second line of Eq. (21). The partial-trace identity gives the displayed tensor trace formulas.",
+          "hypotheses": "The state is a positive semidefinite trace-one complex matrix on two qubits. Each party has two independent binary measurement settings whose Hermitian observable has positive semidefinite effects (I plus M)/2 and (I minus M)/2.",
+          "reviewer": "site-review-PJALPrHz0Y3QG-SyhpflAJP-wxf_rRDScZbL_dQDC-w",
+          "scope": "The target follows the termwise form independently restated in Eq. (35). The whole-operator product printed on the first line of Eq. (21) produces cross-setting terms and represents a different functional. The two settings on each side can coincide, as the global attainment example permits.",
+          "source_statement": "In arXiv:2511.00314v1, §III p. 4 immediately after Eq. (31) conjectures that the optimized symmetric CHSH value has upper bound two over unrestricted settings. Section V p. 8 restates the conjecture and Eq. (37) on p. 5 gives a pure product-state attainment example."
+        },
+        "dependencies": "The target imports Mathlib for finite complex matrices, trace, positive semidefiniteness, Kronecker products and finite sums. The supporting resolution is cited by the separate proof candidate.",
+        "domains": "State matrices have rows and columns indexed by Fin 2 × Fin 2 over the complex numbers. Each local observable has rows and columns indexed by Fin 2, and each party’s setting family is indexed by Fin 2.",
+        "evidence": {
+          "audit_sha256": "5b649443bb59c0e9aff401846113081d7d473b1768f99b4ce079495b57857817",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a759a485534f985b4b784a9eb38c1bdfbf9df26144e9a0e0c7a2b26107d1e808"
+        },
+        "nonvacuity": "The product state |00⟩⟨00| with Pauli Z at both settings on each side satisfies the hypotheses. Each mean and correlation is one, so the signed score is two.",
+        "preparer": "site-publication-ae1c1fd5734325e5cff9970b4da35fce03dabb8e",
+        "reviewer": "site-review-PJALPrHz0Y3QG-SyhpflAJP-wxf_rRDScZbL_dQDC-w",
+        "source_sha256": "029336d2e86cf2ead0857e289fc2a4fb85db909f01f99519b54f5ee5ae893541",
+        "target_digest": "b15e204cc4cd8944e5b709e573931d8cb94e31be899db4cbcf190e20b85200d3"
+      },
       "source": {
         "authors": [
           "Rohit Kishan Ray"
@@ -34,7 +58,7 @@
         "revision": "ae1c1fd5734325e5cff9970b4da35fce03dabb8e",
         "sha256": "029336d2e86cf2ead0857e289fc2a4fb85db909f01f99519b54f5ee5ae893541"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b15e204cc4cd8944e5b709e573931d8cb94e31be899db4cbcf190e20b85200d3"
     }
   }
