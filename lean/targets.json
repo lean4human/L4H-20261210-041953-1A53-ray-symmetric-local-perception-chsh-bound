@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041953-1A53-ray-symmetric-local-perception-chsh-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho$ be a two-qubit density matrix, and let $A_0,A_1$ and $B_0,B_1$ be Alice’s and Bob’s respective observables for measurements with outcomes $\\pm1$. For $x,y\\in\\{0,1\\}$ write\n$$\na_x=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes I)\\bigr),\\qquad\nb_y=\\operatorname{tr}\\bigl(\\rho(I\\otimes B_y)\\bigr),\\qquad\nC_{xy}=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes B_y)\\bigr).\n$$\nThe symmetric local perception CHSH value uses the correlators $a_x b_y C_{xy}$. Is\n$$\na_0 b_0 C_{00}+a_0 b_1 C_{01}+a_1 b_0 C_{10}-a_1 b_1 C_{11}\\le 2\n$$\nfor every admissible state and choice of observables, with equality for at least one joint choice of state and observables?",
+          "title": "Ray’s sharp CHSH bound conjecture for the symmetric local perception witness",
+          "value": "The conjecture gives the exact global upper bound for CHSH evaluated with the two-sided locally perceived correlators when the measurement settings can be chosen freely."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 为双量子比特密度矩阵。Alice 的局域可观测量为 $A_0,A_1$，Bob 的为 $B_0,B_1$，测量结果均为 $\\pm1$。对 $x,y\\in\\{0,1\\}$，记\n$$\na_x=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes I)\\bigr),\\qquad\nb_y=\\operatorname{tr}\\bigl(\\rho(I\\otimes B_y)\\bigr),\\qquad\nC_{xy}=\\operatorname{tr}\\bigl(\\rho(A_x\\otimes B_y)\\bigr).\n$$\n对称局域感知的 CHSH 值采用逐项修正的关联量 $a_x b_y C_{xy}$。是否对每个允许的态与可观测量选择都有\n$$\na_0 b_0 C_{00}+a_0 b_1 C_{01}+a_1 b_0 C_{10}-a_1 b_1 C_{11}\\le 2,\n$$\n且至少存在一组态与可观测量使等号成立？",
+          "title": "Ray 关于对称局域感知见证量的 CHSH 最优上界猜想",
+          "value": "该猜想确定了在测量设置可自由选取时，以双侧局域感知关联量计算的 CHSH 值的全局最优上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rohit Kishan Ray"
+        ],
+        "locator": "arXiv:2511.00314v1, §III, p. 4, paragraph immediately after Eq. (31). The conjecture drops the orthogonality restriction of Theorem 4.",
+        "path": "README.md",
+        "prior_credit": "Ray proposed the unrestricted bound on p. 4, proved the orthogonal-settings bound in Theorem 4 and Eq. (31), and recorded attainment for a pure product state in Eq. (37). The fixed TrureTuring declaration proves the universal termwise upper bound and its attainment.",
+        "revision": "ae1c1fd5734325e5cff9970b4da35fce03dabb8e",
+        "sha256": "029336d2e86cf2ead0857e289fc2a4fb85db909f01f99519b54f5ee5ae893541"
+      },
+      "state": "preparing",
+      "target_digest": "b15e204cc4cd8944e5b709e573931d8cb94e31be899db4cbcf190e20b85200d3"
+    }
+  }
 }
